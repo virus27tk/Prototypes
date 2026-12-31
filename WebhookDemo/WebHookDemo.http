@@ -1,6 +1,21 @@
 @WebHookDemo_HostAddress = http://localhost:5202
 
-GET {{WebHookDemo_HostAddress}}/weatherforecast/
-Accept: application/json
+POST {{WebHookDemo_HostAddress}}/trigger
+Content-Type: application/json
+
+{
+  "jobId": "job-123"
+}
+
+###
+
+POST {{WebHookDemo_HostAddress}}/webhook
+Content-Type: application/json
+
+{
+  "jobId": "job-123",
+  "status": "completed",
+  "completedAt": "2026-12-31T00:00:00Z"
+}
 
 ###
